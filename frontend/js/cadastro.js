@@ -126,7 +126,6 @@ form.addEventListener("submit", async evento => {
 
     try {
         await cadastro(dados.username, dados.email, dados.senha, dados.telefone)
-
         msgSucesso.textContent = "Conta criada! Redirecionando para o login...";
         msgSucesso.hidden = false;
         setTimeout(() => location.replace("login.html"), 1500);

@@ -49,14 +49,14 @@ export async function listarAnuncios(filtros = {}, pagina = 1) {
 }
 
 export async function listarMeusAnuncios(usuarioId) {
-const params = new URLSearchParams();
-params.set("filters[usuario][id][$eq]", usuarioId);
-params.set("populate[imovel]", "true");
-params.set("populate[imagens]", "true");
-params.set("sort", "createdAt:desc");
+    const params = new URLSearchParams();
+    params.set("filters[usuario][id][$eq]", usuarioId);
+    params.set("populate[imovel]", "true");
+    params.set("populate[imagens]", "true");
+    params.set("sort", "createdAt:desc");
 
-const res = await request(`/anuncios?${params}`);
-return res.data;
+    const res = await request(`/anuncios?${params}`);
+    return res.data;
 }
 
 export async function enviarFotos(arquivos) {

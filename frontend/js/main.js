@@ -44,6 +44,12 @@ function atualizarPaginacao() {
     infoPagina.textContent = `Página ${paginaAtual} de ${totalPaginas}`;
 }
 
+
+
+// CONFIGURAÇÃO DOS ANÚNCIOS
+
+const listaAnuncios = document.getElementById("lista-anuncios")
+
 async function carregarAnuncios() {
     const filtros = lerFiltros();
     try {
@@ -56,10 +62,6 @@ async function carregarAnuncios() {
     }
 }
 
-
-// CONFIGURAÇÃO DOS ANÚNCIOS
-const listaAnuncios = document.getElementById("lista-anuncios")
-
 function renderAnuncios(anuncios) {
     listaAnuncios.replaceChildren();
 
@@ -69,12 +71,14 @@ function renderAnuncios(anuncios) {
     listaAnuncios.append(...anuncios.map(criarCardAnuncio));
 }
 
+//Filtragem
 formFiltros.addEventListener("submit", (e) => {
     e.preventDefault();
     paginaAtual = 1;
     carregarAnuncios();
 });
 
+//Limpar filtros
 formFiltros.addEventListener("reset", () => {
     setTimeout(() => {
         paginaAtual = 1;
@@ -82,6 +86,7 @@ formFiltros.addEventListener("reset", () => {
   });
 });
 
+//Ir para a proxima pagina
 btnProximo.addEventListener("click", () => {
     if (paginaAtual < totalPaginas) {
         paginaAtual++;
@@ -89,6 +94,8 @@ btnProximo.addEventListener("click", () => {
     }
 });
 
+
+//Voltar para a pagina anterior
 btnAnterior.addEventListener("click", () => {
     if (paginaAtual > 1) {
         paginaAtual--;
