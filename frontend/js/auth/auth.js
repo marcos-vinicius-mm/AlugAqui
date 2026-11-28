@@ -1,5 +1,21 @@
-import { request } from "./api.js";
+import { request } from "../api/api.js";
 
+const paginas_publicas = ["index.html", "login.html", "cadastro.html", ""]
+
+function getToken() {
+  return localStorage.getItem("jwt");
+}
+
+function estaLogado() {
+  return !!getToken();
+}
+
+export function protegerRota() {
+  const pagina = window.location.pathname.split("/").pop();
+  if (!paginas_publicas.includes(pagina) && !estaLogado()) {
+    window.location.href = "login.html";
+  }
+}
 
 export function obterUsuario(){
     try{
@@ -24,6 +40,12 @@ export async function login(email, senha){
     return usuario
 }
 
+export function logout(destino = "login.html") {
+    sessionStorage.removeItem("usuario");
+    sessionStorage.removeItem("token");
+    location.href = destino;
+}
+
 export async function cadastro(username, email, password, telefone = null) {
     await request("/auth/local/register", {
         method: "POST",
@@ -34,3 +56,5 @@ export async function cadastro(username, email, password, telefone = null) {
     //envia o usuário para a tela de login
     location.replace("login.html")
 }
+
+protegerRota();

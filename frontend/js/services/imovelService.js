@@ -1,4 +1,4 @@
-import { request } from "../api.js";
+import { request } from "../api/api.js";
 
 export async function criarImovel(imovel) {
     const corpo = {

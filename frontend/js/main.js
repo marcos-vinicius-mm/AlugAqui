@@ -1,4 +1,4 @@
-import { obterUsuario } from "./auth.js"
+import { obterUsuario } from "./auth/auth.js"
 import { listarAnuncios } from "./services/anuncioService.js";
 import { criarCardAnuncio } from "./components/cardAnuncio.js"
 
@@ -47,7 +47,6 @@ function atualizarPaginacao() {
 
 
 // CONFIGURAÇÃO DOS ANÚNCIOS
-
 const listaAnuncios = document.getElementById("lista-anuncios")
 
 async function carregarAnuncios() {

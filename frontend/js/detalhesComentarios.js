@@ -1,5 +1,7 @@
-import { obterUsuario } from "./auth.js";
+import { obterUsuario, protegerRota } from "./auth/auth.js";
 import { listarComentarios, criarComentario } from "./services/comentarioService.js";
+
+protegerRota()
 
 const params = new URLSearchParams(location.search);
 const anuncioId = params.get("id");

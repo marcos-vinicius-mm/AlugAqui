@@ -1,5 +1,5 @@
-import { request } from "./api.js";
-import { obterUsuario } from "./auth.js";
+import { request } from "./api/api.js";
+import { obterUsuario } from "./auth/auth.js";
 
 const PERFIL_ADMIN = "admin";
 const TAMANHO_PAGINA = "100";

@@ -1,5 +1,5 @@
-import { urlMidia } from "./api.js";
-import { obterUsuario } from "./auth.js";
+import { urlMidia } from "./api/api.js";
+import { obterUsuario, protegerRota } from "./auth/auth.js";
 import { buscarAnuncio } from "./services/anuncioService.js";
 import {
   carregarComentarios,
@@ -8,6 +8,8 @@ import {
 } from "./components/detalhesComentarios.js";
 import { montarCarrossel } from "./components/carrosselFotos.js";
 import { prepararDenuncia } from "./components/denunciaAnuncio.js";
+
+protegerRota()
 
 const params = new URLSearchParams(location.search);
 const anuncioId = params.get("id");

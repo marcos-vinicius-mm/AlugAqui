@@ -1,4 +1,4 @@
-import { urlMidia } from "../api.js";
+import { urlMidia } from "../api/api.js";
 
 function criar(tag, classes, texto) {
     const elementos = document.createElement(tag);

@@ -1,4 +1,4 @@
-import { obterUsuario } from "../auth.js";
+import { logout, obterUsuario } from "../auth/auth.js";
 
 const itensMenu = [
     { id: "home",       texto: "Home",            href: "index.html",         icone: "bi-house",       perfis: ["authenticated", "admin"] },
@@ -85,9 +85,7 @@ function criarMenuLateral(usuario, itens, pagina) {
     const sair = criar("button", "btn btn-cinza-sair rounded-pill mt-auto align-self-center", "Sair");
     sair.type = "button";
     sair.addEventListener("click", () => {
-        sessionStorage.removeItem("usuario");
-        sessionStorage.removeItem("token");
-        location.href = "login.html";
+       logout()
     });
     body.appendChild(sair);
 

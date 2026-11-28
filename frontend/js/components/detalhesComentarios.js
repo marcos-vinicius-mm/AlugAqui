@@ -1,4 +1,4 @@
-import { obterUsuario } from "../auth.js";
+import { obterUsuario } from "../auth/auth.js";
 import { listarComentarios, criarComentario } from "../services/comentarioService.js";
 
 const params = new URLSearchParams(location.search);

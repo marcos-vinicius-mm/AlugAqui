@@ -1,4 +1,4 @@
-import { obterUsuario } from "../auth.js";
+import { obterUsuario } from "../auth/auth.js";
 import { MOTIVOS_DENUNCIA, LIMITE_DESCRICAO, denunciarAnuncio } from "../services/denunciaService.js";
 
 const secao = document.getElementById("denuncia-anuncio");

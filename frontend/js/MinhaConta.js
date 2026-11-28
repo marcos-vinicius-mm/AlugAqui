@@ -1,8 +1,10 @@
 // Minha Conta: meus anúncios, favoritos e perfil.
 // Usa o mesmo api.js / auth.js das outras páginas (token e usuário na sessionStorage).
 
-import { obterUsuario } from "./auth.js";
-import { request, urlMidia } from "./api.js";
+import { obterUsuario, protegerRota } from "./auth/auth.js";
+import { request, urlMidia } from "./api/api.js";
+
+protegerRota()
 
 let usuario = obterUsuario();
 let meusAnuncios = [];

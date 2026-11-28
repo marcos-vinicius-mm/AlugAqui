@@ -1,6 +1,6 @@
-import { request } from "./api.js";
-import { cadastro } from "./auth.js";
-import { obterUsuario } from "./auth.js";
+import { request } from "./api/api.js";
+import { cadastro } from "./auth/auth.js";
+import { obterUsuario, proteger } from "./auth/auth.js";
 
 (function redirecionarSeLogado() {
     const usuario = obterUsuario();

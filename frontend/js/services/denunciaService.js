@@ -1,4 +1,4 @@
-import { request } from "../api.js";
+import { request } from "../api/api.js";
 
 // Mesmos valores do campo "motivo" da entidade Denúncia no Strapi.
 export const MOTIVOS_DENUNCIA = [

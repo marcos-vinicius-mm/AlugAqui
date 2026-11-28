@@ -1,8 +1,10 @@
-import { obterUsuario } from "./auth.js";
-import { urlMidia } from "./api.js";
+import { obterUsuario } from "./auth/auth.js";
+import {protegerRota} from "./auth/auth.js";
+import { urlMidia } from "./api/api.js";
 import { criarImovel, atualizarImovel, excluirImovel } from "./services/imovelService.js";
 import { buscarAnuncio, criarAnuncio, atualizarAnuncio, excluirAnuncio, enviarFotos } from "./services/anuncioService.js";
 
+protegerRota();
 
 const usuario = obterUsuario();
 if (!usuario) location.replace("login.html");

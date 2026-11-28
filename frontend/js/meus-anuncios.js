@@ -1,5 +1,7 @@
-import { obterUsuario } from "./auth.js";
-import { request, urlMidia } from "./api.js";
+import { obterUsuario, protegerRota } from "./auth/auth.js";
+import { request, urlMidia } from "./api/api.js";
+
+protegerRota()
 
 const usuario = obterUsuario();
 if (!usuario) location.replace("login.html");

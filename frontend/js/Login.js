@@ -1,5 +1,5 @@
-import { login } from "./auth.js";
-import { obterUsuario } from "./auth.js";
+import { login } from "./auth/auth.js";
+import { obterUsuario } from "./auth/auth.js";
 
 try { sessionStorage.removeItem("usuario"); } catch {}
 

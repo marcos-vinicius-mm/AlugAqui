@@ -1,4 +1,4 @@
-import { request, uploadArquivos } from "../api.js";
+import { request, uploadArquivos } from "../api/api.js";
 
 const POPULATE = "populate[imovel]=true&populate[imagens]=true&populate[usuario][fields][0]=username&populate[usuario][fields][1]=telefone";
 
