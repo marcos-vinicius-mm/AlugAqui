@@ -2,12 +2,8 @@ import { request } from "../api/api.js";
 
 const paginas_publicas = ["index.html", "login.html", "cadastro.html", ""]
 
-function getToken() {
-  return localStorage.getItem("jwt");
-}
-
 function estaLogado() {
-  return !!getToken();
+  return !!sessionStorage.getItem("token");
 }
 
 export function protegerRota() {

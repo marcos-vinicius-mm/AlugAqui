@@ -3,6 +3,7 @@
 
 import { obterUsuario, protegerRota } from "./auth/auth.js";
 import { request, urlMidia } from "./api/api.js";
+import { obterFavoritos, removerFavorito } from "./favoritos.js";
 
 protegerRota()
 
@@ -174,26 +175,10 @@ async function excluirAnuncio(anuncio) {
     renderizarAnuncios();
 }
 
-/* ========================= favoritos =========================
-   Ainda não existe favoritos no servidor: ficam neste navegador (localStorage), por usuário.
-   Formato de cada item, para quem for criar o botão de favoritar:
-   { id: <documentId do anúncio>, titulo, preco, bairro, imagem: <url> }                      */
-
-function chaveFavoritos() {
-    return `favoritos_${usuario.id}`;
-}
-
-function obterFavoritos() {
-    try {
-        const lista = JSON.parse(localStorage.getItem(chaveFavoritos()));
-        return Array.isArray(lista) ? lista : [];
-    } catch {
-        return [];
-    }
-}
+/* ========================= favoritos ========================= */
 
 function renderizarFavoritos() {
-    const favoritos = obterFavoritos();
+    const favoritos = obterFavoritos(usuario.id);
     const container = document.getElementById("lista-favoritos");
     document.getElementById("contador-favoritos").textContent = favoritos.length;
 
@@ -214,16 +199,13 @@ function renderizarFavoritos() {
         iconePadrao: "bi-house-heart",
         acoes: [
             linkCard("Ver detalhes", `detalhes.html?id=${encodeURIComponent(f.id)}`),
-            botaoCard("Remover", true, () => removerFavorito(f.id)),
+            botaoCard("Remover", true, () => tirarFavoritoLista(f.id)),
         ],
     })));
 }
 
-function removerFavorito(id) {
-    const restantes = obterFavoritos().filter(f => String(f.id) !== String(id));
-    try {
-        localStorage.setItem(chaveFavoritos(), JSON.stringify(restantes));
-    } catch { /* armazenamento indisponível */ }
+function tirarFavoritoLista(id) {
+    removerFavorito(usuario.id, id);
     renderizarFavoritos();
 }
 
