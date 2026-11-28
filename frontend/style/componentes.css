@@ -578,3 +578,20 @@
     .form-painel .text-primary {
         color: var(--cor-principal-escura) !important;
     }
+
+/* denúncia de anúncio (detalhes) */
+.pagina-detalhe .denuncia-anuncio {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 4px;
+}
+
+.pagina-detalhe .motivo-denuncia {
+    padding: 8px 8px 8px 32px;
+    border-radius: 8px;
+}
+
+.pagina-detalhe .motivo-denuncia:hover {
+    background: var(--cor-fundo);
+}

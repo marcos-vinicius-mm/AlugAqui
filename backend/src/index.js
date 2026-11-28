@@ -14,6 +14,8 @@ const ACOES_AUTENTICADO = [
   'api::comentario.comentario.find',
   'api::comentario.comentario.findOne',
   'api::comentario.comentario.create',
+  // denunciar anúncios (listar e julgar denúncias é só do administrador)
+  'api::denuncia.denuncia.create',
   'plugin::upload.content-api.upload',
   // editar o próprio perfil (PUT /api/users/me, ver extensions/users-permissions/strapi-server.js)
   'plugin::users-permissions.user.updateMe',
@@ -45,6 +47,7 @@ const ACOES_ADMIN = [
   'api::anuncio.anuncio.delete',
 
   // denúncias
+  'api::denuncia.denuncia.create',
   'api::denuncia.denuncia.find',
   'api::denuncia.denuncia.findOne',
   'api::denuncia.denuncia.update',

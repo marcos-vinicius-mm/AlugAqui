@@ -7,6 +7,7 @@ import {
   prepararFormularioComentario,
 } from "./components/detalhesComentarios.js";
 import { montarCarrossel } from "./components/carrosselFotos.js";
+import { prepararDenuncia } from "./components/denunciaAnuncio.js";
 
 const params = new URLSearchParams(location.search);
 const anuncioId = params.get("id");
@@ -185,6 +186,7 @@ async function carregar() {
 
     montarFotos(anuncio.imagens, anuncio.titulo);
     definirAnunciante(anuncio.usuario);
+    prepararDenuncia(anuncio);
     prepararFormularioComentario();
     conteudo.hidden = false;
     await carregarComentarios();
