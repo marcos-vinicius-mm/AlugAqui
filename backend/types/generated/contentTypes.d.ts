@@ -463,6 +463,7 @@ export interface ApiAnuncioAnuncio extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     denuncias: Schema.Attribute.Relation<'oneToMany', 'api::denuncia.denuncia'>;
     descricao: Schema.Attribute.String;
+    favoritos: Schema.Attribute.Relation<'oneToMany', 'api::favorito.favorito'>;
     imagens: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios',
       true
@@ -582,6 +583,38 @@ export interface ApiDenunciaDenuncia extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiFavoritoFavorito extends Struct.CollectionTypeSchema {
+  collectionName: 'favoritos';
+  info: {
+    displayName: 'Favorito';
+    pluralName: 'favoritos';
+    singularName: 'favorito';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    anuncio: Schema.Attribute.Relation<'manyToOne', 'api::anuncio.anuncio'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::favorito.favorito'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    usuario: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
   };
 }
 
@@ -1101,6 +1134,7 @@ export interface PluginUsersPermissionsUser
       Schema.Attribute.SetMinMaxLength<{
         minLength: 6;
       }>;
+    favoritos: Schema.Attribute.Relation<'oneToMany', 'api::favorito.favorito'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1146,6 +1180,7 @@ declare module '@strapi/strapi' {
       'api::anuncio.anuncio': ApiAnuncioAnuncio;
       'api::comentario.comentario': ApiComentarioComentario;
       'api::denuncia.denuncia': ApiDenunciaDenuncia;
+      'api::favorito.favorito': ApiFavoritoFavorito;
       'api::imovel.imovel': ApiImovelImovel;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

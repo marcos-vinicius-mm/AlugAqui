@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "favoritos",
+  "info": {
+    "singularName": "favorito",
+    "pluralName": "favoritos",
+    "displayName": "Favorito"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "usuario": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "favoritos"
+    },
+    "anuncio": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::anuncio.anuncio",
+      "inversedBy": "favoritos"
+    }
+  }
+}

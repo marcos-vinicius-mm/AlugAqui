@@ -16,6 +16,9 @@ const ACOES_AUTENTICADO = [
   'api::comentario.comentario.create',
   // denunciar anúncios (listar e julgar denúncias é só do administrador)
   'api::denuncia.denuncia.create',
+  'api::favorito.favorito.find',
+  'api::favorito.favorito.create',
+  'api::favorito.favorito.delete',
   'plugin::upload.content-api.upload',
   // editar o próprio perfil (PUT /api/users/me, ver extensions/users-permissions/strapi-server.js)
   'plugin::users-permissions.user.updateMe',
@@ -60,6 +63,10 @@ const ACOES_ADMIN = [
   // imóveis (o painel lê bairro e tipo junto com o anúncio)
   'api::imovel.imovel.find',
   'api::imovel.imovel.findOne',
+
+  'api::favorito.favorito.find',
+  'api::favorito.favorito.create',
+  'api::favorito.favorito.delete',
 ];
 
 async function garantirPermissoes(strapi, tipoRole, acoes) {

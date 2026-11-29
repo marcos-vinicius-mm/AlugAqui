@@ -3,7 +3,7 @@
 
 import { obterUsuario, protegerRota } from "./auth/auth.js";
 import { request, urlMidia } from "./api/api.js";
-import { obterFavoritos, removerFavorito } from "./favoritos.js";
+import { carregarMapaFavoritos, listarFavoritos, removerFavoritoPorAnuncio } from "./favoritos.js";
 
 protegerRota()
 
@@ -177,36 +177,54 @@ async function excluirAnuncio(anuncio) {
 
 /* ========================= favoritos ========================= */
 
-function renderizarFavoritos() {
-    const favoritos = obterFavoritos(usuario.id);
+async function renderizarFavoritos() {
     const container = document.getElementById("lista-favoritos");
-    document.getElementById("contador-favoritos").textContent = favoritos.length;
+    container.replaceChildren(estadoVazio("bi-hourglass-split", "Carregando...", "Buscando seus favoritos."));
 
-    if (!favoritos.length) {
+    try {
+        const favoritos = await listarFavoritos();
+        await carregarMapaFavoritos();
+        document.getElementById("contador-favoritos").textContent = favoritos.length;
+
+        if (!favoritos.length) {
+            container.replaceChildren(estadoVazio(
+                "bi-heart",
+                "Nenhum favorito salvo",
+                "Explore os imóveis na página inicial e salve os que mais gostar."
+            ));
+            return;
+        }
+
+        container.replaceChildren(...favoritos.map((fav) => {
+            const a = fav.anuncio || {};
+            const idAnuncio = a.documentId;
+            return criarCard({
+                titulo: a.titulo || "Imóvel favoritado",
+                local: a.imovel?.bairro || "Localização não informada",
+                preco: a.preco,
+                imagem: a.imagens?.[0] ? urlMidia(a.imagens[0]) : null,
+                iconePadrao: "bi-house-heart",
+                acoes: [
+                    linkCard("Ver detalhes", `detalhes.html?id=${encodeURIComponent(idAnuncio)}`),
+                    botaoCard("Remover", true, async () => {
+                        try {
+                            await removerFavoritoPorAnuncio(idAnuncio);
+                            await renderizarFavoritos();
+                        } catch (erro) {
+                            alert(erro.message || "Não foi possível remover.");
+                        }
+                    }),
+                ],
+            });
+        }));
+    } catch (erro) {
+        document.getElementById("contador-favoritos").textContent = "0";
         container.replaceChildren(estadoVazio(
-            "bi-heart",
-            "Nenhum favorito salvo",
-            "Explore os imóveis na página inicial e salve os que mais gostar."
+            "bi-exclamation-triangle",
+            "Não foi possível carregar",
+            erro.message || "Tente de novo em instantes."
         ));
-        return;
     }
-
-    container.replaceChildren(...favoritos.map(f => criarCard({
-        titulo: f.titulo || "Imóvel favoritado",
-        local: f.bairro || "Localização não informada",
-        preco: f.preco,
-        imagem: f.imagem || null,
-        iconePadrao: "bi-house-heart",
-        acoes: [
-            linkCard("Ver detalhes", `detalhes.html?id=${encodeURIComponent(f.id)}`),
-            botaoCard("Remover", true, () => tirarFavoritoLista(f.id)),
-        ],
-    })));
-}
-
-function tirarFavoritoLista(id) {
-    removerFavorito(usuario.id, id);
-    renderizarFavoritos();
 }
 
 /* ========================= perfil ========================= */

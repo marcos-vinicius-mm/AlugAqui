@@ -90,6 +90,12 @@
       "relation": "oneToMany",
       "target": "api::denuncia.denuncia",
       "mappedBy": "denunciante"
+    },
+    "favoritos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::favorito.favorito",
+      "mappedBy": "usuario"
     }
   }
 }

@@ -1,6 +1,7 @@
 import { obterUsuario } from "./auth/auth.js"
 import { listarAnuncios } from "./services/anuncioService.js";
 import { criarCardAnuncio } from "./components/cardAnuncio.js"
+import { carregarMapaFavoritos } from "./favoritos.js"
 
 // Renderiza os botões de acesso caso o usuário nao esteja logado
 function renderAcesso(){
@@ -53,6 +54,11 @@ async function carregarAnuncios() {
     const filtros = lerFiltros();
     try {
         const { anuncios, paginacao } = await listarAnuncios(filtros, paginaAtual);
+        if (obterUsuario()) {
+            try {
+                await carregarMapaFavoritos();
+            } catch { /* lista segue sem marcar corações */ }
+        }
         renderAnuncios(anuncios);
         totalPaginas = Math.max(paginacao.pageCount, 1);   
         atualizarPaginacao();

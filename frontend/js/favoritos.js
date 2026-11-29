@@ -1,57 +1,47 @@
-import { urlMidia } from "./api/api.js";
+import { criarFavorito, excluirFavorito, listarFavoritos } from "./services/favoritoService.js";
 
-function chave(idUsuario) {
-    return `favoritos_${idUsuario}`;
+let idsAnuncios = new Set();
+let porAnuncio = new Map();
+
+export { listarFavoritos };
+
+export function estaFavorito(anuncioId) {
+    return idsAnuncios.has(String(anuncioId));
 }
 
-export function obterFavoritos(idUsuario) {
-    try {
-        const lista = JSON.parse(localStorage.getItem(chave(idUsuario)));
-        return Array.isArray(lista) ? lista : [];
-    } catch {
-        return [];
+export async function carregarMapaFavoritos() {
+    idsAnuncios.clear();
+    porAnuncio.clear();
+    const lista = await listarFavoritos();
+    for (const fav of lista) {
+        const aid = fav.anuncio?.documentId;
+        if (!aid) continue;
+        const chave = String(aid);
+        idsAnuncios.add(chave);
+        porAnuncio.set(chave, fav.documentId);
     }
+    return lista;
 }
 
-function salvar(idUsuario, lista) {
-    try {
-        localStorage.setItem(chave(idUsuario), JSON.stringify(lista));
-    } catch {}
-}
-
-export function estaFavorito(idUsuario, anuncioId) {
-    return obterFavoritos(idUsuario).some((f) => String(f.id) === String(anuncioId));
-}
-
-export function resumoParaFavorito(anuncio) {
-    return {
-        id: anuncio.documentId,
-        titulo: anuncio.titulo,
-        preco: anuncio.preco,
-        bairro: anuncio.imovel?.bairro || "",
-        imagem: anuncio.imagens?.[0] ? urlMidia(anuncio.imagens[0]) : "",
-    };
-}
-
-export function alternarFavorito(idUsuario, anuncio) {
-    const id = anuncio.documentId;
-    const lista = obterFavoritos(idUsuario);
-    const pos = lista.findIndex((f) => String(f.id) === String(id));
-
-    if (pos >= 0) {
-        lista.splice(pos, 1);
-        salvar(idUsuario, lista);
+export async function alternarFavorito(anuncio) {
+    const chave = String(anuncio.documentId);
+    if (estaFavorito(chave)) {
+        await excluirFavorito(porAnuncio.get(chave));
+        idsAnuncios.delete(chave);
+        porAnuncio.delete(chave);
         return false;
     }
-
-    lista.push(resumoParaFavorito(anuncio));
-    salvar(idUsuario, lista);
+    const criado = await criarFavorito(anuncio.documentId);
+    idsAnuncios.add(chave);
+    porAnuncio.set(chave, criado.documentId);
     return true;
 }
 
-export function removerFavorito(idUsuario, anuncioId) {
-    salvar(
-        idUsuario,
-        obterFavoritos(idUsuario).filter((f) => String(f.id) !== String(anuncioId))
-    );
+export async function removerFavoritoPorAnuncio(anuncioId) {
+    const chave = String(anuncioId);
+    const favId = porAnuncio.get(chave);
+    if (!favId) return;
+    await excluirFavorito(favId);
+    idsAnuncios.delete(chave);
+    porAnuncio.delete(chave);
 }

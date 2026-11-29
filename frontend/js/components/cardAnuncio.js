@@ -17,7 +17,7 @@ function botaoFavorito(anuncio) {
     btn.type = "button";
 
     const atualizar = () => {
-        const marcado = estaFavorito(usuario.id, anuncio.documentId);
+        const marcado = estaFavorito(anuncio.documentId);
         btn.classList.toggle("ativo", marcado);
         btn.setAttribute("aria-pressed", marcado ? "true" : "false");
         btn.setAttribute(
@@ -31,11 +31,15 @@ function botaoFavorito(anuncio) {
         btn.appendChild(icone);
     };
 
-    btn.addEventListener("click", (e) => {
+    btn.addEventListener("click", async (e) => {
         e.preventDefault();
         e.stopPropagation();
-        alternarFavorito(usuario.id, anuncio);
-        atualizar();
+        try {
+            await alternarFavorito(anuncio);
+            atualizar();
+        } catch (erro) {
+            alert(erro.message || "Não foi possível atualizar o favorito.");
+        }
     });
 
     atualizar();
