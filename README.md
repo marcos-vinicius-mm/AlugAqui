@@ -16,13 +16,13 @@ O público-alvo são estudantes e moradores de cidades universitárias, comercia
 
 ## :desktop_computer: Tecnologias
 
-- **Backend:** [Strapi](https://strapi.io) 5 (API REST, usuários e permissões) com banco SQLite. Requer Node.js 22 ou superior.
+- **Backend:** [Strapi](https://strapi.io) 5.61 (API REST, usuários e permissões) com banco SQLite. Requer Node.js 22 ou superior.
 - **Frontend:** HTML, CSS e JavaScript puro (módulos ES), com [Bootstrap](https://getbootstrap.com) 5.3 e Bootstrap Icons.
 
 ## :spiral_calendar: Estrutura
 
 ```
-backend/    API Strapi: entidades Usuário, Imóvel, Anúncio, Comentário e Denúncia
+backend/    API Strapi: entidades Usuário, Imóvel, Anúncio, Comentário, Denúncia e Favorito
   src/api/                    uma pasta por entidade (schema, controller, rotas, serviço)
   src/extensions/             extensão de usuários (campos telefone e cidade, PUT /users/me)
   src/index.js                libera as permissões de cada perfil ao iniciar
@@ -30,16 +30,17 @@ frontend/   páginas HTML e scripts
   index.html                  busca e lista de anúncios
   detalhes.html               detalhes, comentários e denúncia
   novo-anuncio.html           criar e editar anúncio
-  MinhaConta.html             meus anúncios, favoritos e perfil
+  meus-anuncios.html          listagem dos anúncios do usuário logado
+  MinhaConta.html             abas de meus anúncios, favoritos e perfil
   login.html, cadastro.html   acesso
   admin.html                  painel de moderação
 ```
 
 ## :computer: Como executar
 
-Os passos completos e as credenciais de teste estão em [`ENTREGA.md`](ENTREGA.md). Em resumo:
+Os passos completos e as credenciais de teste estão em [`ENTREGA.md`](ENTREGA.md). Em resumo (Node.js 22+, npm e Python 3):
 
-1. **Backend.** Em `backend/`, crie o arquivo `.env` com `APP_KEYS` (quatro chaves separadas por vírgula), `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT`, `JWT_SECRET` e `ENCRYPTION_KEY`, cada uma com um valor aleatório. Depois rode:
+1. **Backend.** Em `backend/`, copie `.env.example` para `.env`, substitua os valores `toBeModified` / `tobemodified` por strings aleatórias e rode:
 
    ```
    npm install
@@ -48,6 +49,6 @@ Os passos completos e as credenciais de teste estão em [`ENTREGA.md`](ENTREGA.m
 
    A API sobe em `http://localhost:1337`.
 
-2. **Frontend.** Abra a pasta `frontend/` com o Live Server do VS Code (porta 5500) ou com `python -m http.server 8080`, e acesse `index.html`. Essas duas portas são as liberadas no CORS do backend.
+2. **Frontend.** Na pasta `frontend/`, use `python3 -m http.server 5500` ou o Live Server na porta **5500** e abra `http://localhost:5500/index.html`. O backend precisa estar rodando.
 
 O perfil de administrador é o perfil com tipo `admin` em Users & Permissions. Para tornar alguém administrador, altere o perfil do usuário no painel do Strapi (`http://localhost:1337/admin`).
