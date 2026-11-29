@@ -4,7 +4,7 @@ import { obterUsuario, proteger } from "./auth/auth.js";
 
 (function redirecionarSeLogado() {
     const usuario = obterUsuario();
-    if (usuario) location.replace(usuario.role?.type === "admin" ? "Admin.html" : "index.html");
+    if (usuario) location.replace(usuario.role?.type === "admin" ? "admin.html" : "index.html");
 })();
 
 const form = document.getElementById("form-cadastro");

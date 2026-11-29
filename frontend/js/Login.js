@@ -34,7 +34,7 @@ function traduzirErro(erro) {
 (function redirecionarSeLogado() {
     try {
         const usuario = obterUsuario();
-        if (usuario) location.replace(usuario.role.type === "admin" ? "Admin.html" : "index.html");
+        if (usuario) location.replace(usuario.role.type === "admin" ? "admin.html" : "index.html");
     } catch { /* ignora inválidos */ }
 })();
 
@@ -55,7 +55,7 @@ form.addEventListener("submit", async function (evento) {
 
     try {
         const conta = await login(email, senha);
-        location.href = conta.role.type === "admin" ? "Admin.html" : "index.html";
+        location.href = conta.role.type === "admin" ? "admin.html" : "index.html";
     } catch (erro) {
         mostrarErro(traduzirErro(erro), [campoEmail, campoSenha]);
         botaoEntrar.disabled = false;

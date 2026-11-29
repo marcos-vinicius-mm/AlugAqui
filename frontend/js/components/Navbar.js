@@ -6,7 +6,7 @@ const itensMenu = [
     { id: "anuncios",   texto: "Meus anúncios",   href: "meus-anuncios.html", icone: "bi-building",    perfis: ["authenticated", "admin"] },
     { id: "favoritos",  texto: "Favoritos",       href: "MinhaConta.html?aba=favoritos", icone: "bi-heart", perfis: ["authenticated", "admin"] },
     { id: "perfil",     texto: "Meu perfil",      href: "MinhaConta.html?aba=perfil", icone: "bi-person", perfis: ["authenticated", "admin"] },
-    { id: "admin",      texto: "Painel admin",    href: "Admin.html",         icone: "bi-gear",        perfis: ["admin"] },
+    { id: "admin",      texto: "Painel admin",    href: "admin.html",         icone: "bi-gear",        perfis: ["admin"] },
 ];
 
 // Função auxiliar para a criação dos elementos html
