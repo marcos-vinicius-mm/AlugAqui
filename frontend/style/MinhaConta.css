@@ -5,7 +5,13 @@
   padding: 0;
 }
 
-h2 {
+.topo h2 {
+  color: #fff;
+  font-weight: 600;
+}
+
+.conteudo h2,
+.tab-pane > h2 {
   margin-bottom: 15px;
   color: var(--cor-principal);
 }

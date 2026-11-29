@@ -110,20 +110,15 @@ function criarCard({ titulo, local, preco, imagem, iconePadrao, pill, acoes }) {
 
 function renderizarAnuncios() {
     const container = document.getElementById("lista-meus-anuncios");
-    const filtro = document.getElementById("filtro-status-anuncio").value;
     document.getElementById("contador-anuncios").textContent = meusAnuncios.length;
 
-    const visiveis = meusAnuncios.filter(a =>
-        filtro === "todos" || String(a.status_anuncio || "ativo").toLowerCase() === filtro
-    );
+    const visiveis = meusAnuncios;
 
     if (!visiveis.length) {
         container.replaceChildren(estadoVazio(
             "bi-house-slash",
             "Nenhum anúncio encontrado",
-            meusAnuncios.length
-                ? "Você não possui anúncios nesta categoria."
-                : "Você ainda não publicou nenhum imóvel."
+            "Você ainda não publicou nenhum imóvel."
         ));
         return;
     }
@@ -319,7 +314,6 @@ function iniciar() {
     telefone.addEventListener("input", () => { telefone.value = formatarTelefone(telefone.value); });
 
     document.getElementById("form-perfil").addEventListener("submit", salvarPerfil);
-    document.getElementById("filtro-status-anuncio").addEventListener("change", renderizarAnuncios);
 }
 
 iniciar();
