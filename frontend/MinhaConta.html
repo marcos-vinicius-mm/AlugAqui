@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlugAqui - Minha Conta</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/componentes.css">
+  <link rel="stylesheet" href="style/paginas.css">
+  <link rel="stylesheet" href="style/navbar.css">
+  <link rel="stylesheet" href="style/MinhaConta.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div id="logo">
+      <h1 class="marca"><i class="bi bi-houses fs-1"></i>Alug<span>Aqui</span></h1>
+      <h2>Minha Conta</h2>
+    </div>
+  </header>
+
+  <div id="navbar"></div>
+
+  <ul class="menu nav" id="abas-conta" role="tablist" aria-label="Navegação da minha conta">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="tab-anuncios-btn" data-bs-toggle="pill" data-bs-target="#tab-anuncios" type="button" role="tab" aria-controls="tab-anuncios" aria-selected="true">
+        <i class="bi bi-megaphone"></i>
+        <span>Meus anúncios</span>
+        <span class="badge-contador" id="contador-anuncios">0</span>
+      </button>
+    </li>
+
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-favoritos-btn" data-bs-toggle="pill" data-bs-target="#tab-favoritos" type="button" role="tab" aria-controls="tab-favoritos" aria-selected="false">
+        <i class="bi bi-heart"></i>
+        <span>Favoritos</span>
+        <span class="badge-contador" id="contador-favoritos">0</span>
+      </button>
+    </li>
+
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-perfil-btn" data-bs-toggle="pill" data-bs-target="#tab-perfil" type="button" role="tab" aria-controls="tab-perfil" aria-selected="false">
+        <i class="bi bi-person-circle"></i>
+        <span>Perfil</span>
+      </button>
+    </li>
+  </ul>
+
+  <div class="layout">
+    <main class="conteudo">
+      <div class="tab-content" id="conteudo-abas-conta">
+
+        <section class="tab-pane fade show active" id="tab-anuncios" role="tabpanel" aria-labelledby="tab-anuncios-btn">
+          <div class="secao-cabecalho">
+            <h2>Meus anúncios</h2>
+            <a href="novo-anuncio.html" class="btn btn-azul">
+              <i class="bi bi-plus-lg"></i> Novo Anúncio
+            </a>
+          </div>
+
+          <div id="lista-meus-anuncios" class="grid-cards-conta"></div>
+        </section>
+
+        <section class="tab-pane fade" id="tab-favoritos" role="tabpanel" aria-labelledby="tab-favoritos-btn">
+          <h2>Imóveis favoritos</h2>
+          <div id="lista-favoritos" class="grid-cards-conta"></div>
+        </section>
+
+        <section class="tab-pane fade" id="tab-perfil" role="tabpanel" aria-labelledby="tab-perfil-btn">
+          <h2>Dados do perfil</h2>
+
+          <div class="perfil-topo">
+            <div class="perfil-avatar" id="perfil-avatar">U</div>
+            <div>
+              <h3 id="perfil-cabecalho-nome">Usuário</h3>
+              <span class="selo selo-azul" id="perfil-badge-tipo">Conta Comum</span>
+            </div>
+          </div>
+
+          <form id="form-perfil" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="campo-perfil" for="perfil-nome">
+                  Nome de usuário
+                  <div class="input-grupo-custom">
+                    <i class="bi bi-person icone-campo"></i>
+                    <input type="text" id="perfil-nome" name="nome" minlength="3" maxlength="30" autocomplete="username" required>
+                  </div>
+                </label>
+              </div>
+
+              <div class="col-md-6">
+                <label class="campo-perfil" for="perfil-email">
+                  E-mail
+                  <div class="input-grupo-custom">
+                    <i class="bi bi-envelope icone-campo"></i>
+                    <input type="email" id="perfil-email" name="email" required>
+                  </div>
+                </label>
+              </div>
+
+              <div class="col-md-6">
+                <label class="campo-perfil" for="perfil-telefone">
+                  Telefone / WhatsApp
+                  <div class="input-grupo-custom">
+                    <i class="bi bi-whatsapp icone-campo"></i>
+                    <input type="tel" id="perfil-telefone" name="telefone" placeholder="(88) 99999-9999" autocomplete="tel" inputmode="numeric">
+                  </div>
+                </label>
+              </div>
+
+              <div class="col-md-6">
+                <label class="campo-perfil" for="perfil-cidade">
+                  Cidade
+                  <div class="input-grupo-custom">
+                    <i class="bi bi-geo-alt icone-campo"></i>
+                    <input type="text" id="perfil-cidade" name="cidade" placeholder="Ex: Quixadá - CE">
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <p id="msg-perfil" class="msg-feedback" role="status" hidden></p>
+
+            <div class="perfil-acoes">
+              <button type="submit" class="btn btn-verde btn-salvar-perfil">
+                <i class="bi bi-check2-circle"></i> Salvar alterações
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="rodape">
+    <p>AlugAqui - Projeto de Desenvolvimento de Software para Web</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/components/navbar.js"></script>
+  <script type="module" src="js/MinhaConta.js"></script>
+</body>
+</html>
